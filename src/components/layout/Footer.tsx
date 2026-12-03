@@ -1,57 +1,70 @@
 import { Link } from 'react-router-dom';
+import { Map as MapIcon } from 'lucide-react';
 
 const SECTIONS = [
-  { title: 'Сведения об образовательной организации', to: '/page/commoninfo/index' },
-  { title: 'Абитуриентам', to: '/page/applicants/admission' },
-  { title: 'Студентам', to: '/page/students/info' },
-  { title: 'Новости', to: '/news' },
+  ['Сведения об образовательной организации', '/page/commoninfo/index'],
+  ['Абитуриентам', '/page/applicants/admission'],
+  ['Студентам', '/page/students/info'],
+  ['Профессионалитет', '/prof'],
+  ['Чемпионат', '/champ'],
+  ['Новости', '/news'],
 ];
 
 const USEFUL = [
-  { title: 'Минпросвещения России', href: 'https://edu.gov.ru/' },
-  { title: 'Минобразования Пермского края', href: 'https://minobr.permkrai.ru/' },
-  { title: 'ВКонтакте', href: 'https://vk.com/politeh_kud' },
+  ['Министерство просвещения Российской Федерации', 'https://edu.gov.ru/'],
+  ['Министерство образования и науки Пермского края', 'http://minobr.permkrai.ru/'],
+  ['Институт развития образования Пермского края', 'http://iro.perm.ru/catalog.html?cid=7'],
+  ['Официальное сообщество Минпросвещения России во ВКонтакте', 'https://vk.com/minprosvet'],
 ];
 
-const MORE = [
-  { title: 'Институт развития образования Пермского края', href: 'http://iro.perm.ru/catalog.html?cid=7' },
-  { title: 'Минпросвещения во ВКонтакте', href: 'https://vk.com/minprosvet' },
-  { title: 'MAX', href: 'https://max.ru/id8107000417_gos' },
+const SOCIAL = [
+  ['VK', 'https://vk.com/politeh_kud'],
+  ['MAX', 'https://max.ru/id8107000417_gos'],
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-sm leading-[21px] text-white">
-      <div className="mod-inner py-11">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+    <footer className="bg-primary text-[13px] leading-[22px] text-white">
+      <div className="wide py-8">
+        <div className="border-b border-white/40 pb-3 text-sm font-bold uppercase">
+          Коми-Пермяцкий профессионально-педагогический колледж
+        </div>
+        <div className="grid gap-6 border-b border-white/40 px-3 py-4 md:grid-cols-[1fr_1.5fr_1fr_auto]">
           <div>
-            <div className="mb-2 font-bold">Коми-Пермяцкий профессионально-педагогический колледж</div>
-            <div>619000, г. Кудымкар, ул. Плеханова, 24</div>
-          </div>
-          <div>
-            <div className="font-bold">Разделы сайта</div>
-            {SECTIONS.map((l) => (
-              <Link key={l.to} to={l.to} className="block text-white hover:underline">{l.title}</Link>
+            <div className="font-bold">Разделы сайта:</div>
+            {SECTIONS.map(([title, to]) => (
+              <Link key={to} to={to} className="block text-white hover:underline">{title}</Link>
             ))}
           </div>
           <div>
-            <div className="font-bold">Полезные ссылки</div>
-            {USEFUL.map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="block text-white hover:underline">
-                {l.title}
+            <div className="font-bold">Полезные ссылки:</div>
+            {USEFUL.map(([title, href]) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="block text-white hover:underline">
+                {title}
               </a>
             ))}
           </div>
+          <div>
+            <div className="font-bold">Социальные сети:</div>
+            <div className="mt-2 flex gap-2">
+              {SOCIAL.map(([title, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[10px] font-bold text-accent-dark"
+                >
+                  {title}
+                </a>
+              ))}
+            </div>
+          </div>
+          <Link to="/sitemap" className="flex h-9 w-fit items-center gap-2 rounded-lg bg-white/10 px-4 font-bold text-white hover:bg-white/20">
+            <MapIcon className="h-4 w-4" /> Карта сайта
+          </Link>
         </div>
-        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-white/70">
-          <span>© 2014-{new Date().getFullYear()} КПППК</span>
-          <Link to="/sitemap" className="text-white/70 hover:underline">Карта сайта</Link>
-          {MORE.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:underline">
-              {l.title}
-            </a>
-          ))}
-        </div>
+        <div className="pt-3 text-xs">© 2014-{new Date().getFullYear()} КПППК</div>
       </div>
     </footer>
   );

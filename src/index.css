@@ -2,19 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Шрифт Museo (используется на существующем сайте КПППК).
+   Файлы шрифтов лежат в public/fonts и копируются в dist/ при сборке. */
+@font-face {
+  font-family: 'Museo';
+  font-weight: 100;
+  src: url('/static/assets/fonts/Museo100-Dpii5UU5.woff2') format('woff2'), url('/fonts/Museo100-Dpii5UU5.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Museo';
+  font-weight: 300;
+  src: url('/static/assets/fonts/Museo300-DEBos_5g.woff2') format('woff2'), url('/fonts/Museo300-DEBos_5g.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Museo';
+  font-weight: 500;
+  src: url('/static/assets/fonts/Museo500-BYpWZtmi.woff2') format('woff2'), url('/fonts/Museo500-BYpWZtmi.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Museo';
+  font-weight: 700;
+  src: url('/static/assets/fonts/Museo700-CsMFBw6p.woff2') format('woff2'), url('/fonts/Museo700-CsMFBw6p.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Museo';
+  font-weight: 900;
+  src: url('/static/assets/fonts/Museo900-CTanzlWn.woff2') format('woff2'), url('/fonts/Museo900-CTanzlWn.woff2') format('woff2');
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-page text-ink text-base;
-    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    @apply bg-white text-primary text-base;
+    font-family: 'Museo', ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-museo font-bold text-primary;
   }
-  nav a, aside a, header a, footer a {
+  nav a, header a, footer a {
     text-decoration: none;
   }
   a {
@@ -46,32 +74,23 @@
 }
 
 @layer components {
-  .box {
-    @apply rounded-[10px] border border-line bg-white;
+  .wide {
+    @apply mx-auto w-full max-w-[1196px] px-4;
   }
-  .h-section {
-    @apply mb-7 text-[1.625rem] font-bold leading-tight text-primary;
+  .blue-btn {
+    @apply inline-flex items-center justify-center rounded-md bg-accent px-6 py-2.5 text-sm font-bold text-white no-underline hover:bg-accent-dark disabled:opacity-50;
   }
-  .cta {
-    @apply inline-flex items-center justify-center rounded-md border border-primary px-6 py-3 text-[0.9375rem] font-semibold no-underline transition-colors disabled:opacity-50;
-  }
-  .cta-fill {
-    @apply cta bg-primary text-white hover:bg-primary-dark;
-  }
-  .cta-line {
-    @apply cta text-primary hover:bg-band;
-  }
-  .field {
-    @apply mt-2 block w-full rounded-md border border-[#b9c3d6] bg-white px-3 py-2.5 font-normal text-ink focus:outline-none focus:ring-2 focus:ring-accent;
+  .old-title {
+    @apply text-xl font-bold uppercase text-primary;
   }
   .container-section {
-    @apply mx-auto w-full max-w-[1168px] px-4;
+    @apply mx-auto px-4 max-w-7xl;
   }
   .mod-outer {
     @apply w-full;
   }
   .mod-inner {
-    @apply mx-auto w-full max-w-[1168px] px-4;
+    @apply mx-auto px-4 max-w-7xl;
   }
   .mtb-40 {
     @apply my-10;
@@ -124,18 +143,4 @@
   .text-balance {
     text-wrap: balance;
   }
-}
-
-/* Версия для слабовидящих: крупный шрифт и высокий контраст */
-html.a11y {
-  font-size: 125%;
-}
-html.a11y body,
-html.a11y body * {
-  background-color: #fff !important;
-  color: #000 !important;
-  border-color: #000 !important;
-}
-html.a11y a {
-  text-decoration: underline !important;
 }

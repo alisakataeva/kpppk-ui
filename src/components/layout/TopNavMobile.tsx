@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import { useMobileNav } from './MobileNavContext';
 import { MAIN_MENU } from '@/data/mainMenu';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
-import { SearchForm } from './SearchForm';
 
 export function TopNavMobile() {
   const { isOpen, close } = useMobileNav();
@@ -39,7 +38,9 @@ export function TopNavMobile() {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          <SearchForm />
+          <Link to="/search" onClick={close} className="block px-4 py-3 text-sm text-primary">
+            Поиск по сайту
+          </Link>
           {MAIN_MENU.map((link) => {
             const isDropdown = !link.href || link.sublinks.flat().length > 0;
             if (isDropdown) {

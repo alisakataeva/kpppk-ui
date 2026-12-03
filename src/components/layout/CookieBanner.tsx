@@ -18,16 +18,10 @@ export function CookieBanner() {
   if (consentGiven) return null;
 
   return (
-    <div className="cookie-banner fixed bottom-0 left-0 right-0 z-50 bg-primary text-white p-4 md:p-6">
-      <div className="mod-inner mx-auto px-4 max-w-7xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div className="cookie-text text-sm font-museo leading-relaxed">
-          {TEXT}
-        </div>
-        <button
-          type="button"
-          onClick={acceptCookies}
-          className="self-start md:self-center px-5 py-2 rounded-lg bg-white text-primary font-museo font-medium hover:bg-gray-100 transition-colors"
-        >
+    <div className="cookie-banner fixed bottom-0 left-0 right-0 z-50 bg-[#ffe0e0] px-4 py-2.5 text-black">
+      <div className="wide flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="cookie-text text-xs font-bold">{TEXT}</div>
+        <button type="button" onClick={acceptCookies} className="self-start rounded bg-white px-5 py-1 text-xs md:self-center">
           OK
         </button>
       </div>
