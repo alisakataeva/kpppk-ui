@@ -1,135 +1,56 @@
 import { Link } from 'react-router-dom';
-import { Map as MapIcon, ExternalLink } from 'lucide-react';
+
+const SECTIONS = [
+  { title: 'Сведения об образовательной организации', to: '/page/commoninfo/index' },
+  { title: 'Абитуриентам', to: '/page/applicants/admission' },
+  { title: 'Студентам', to: '/page/students/info' },
+  { title: 'Новости', to: '/news' },
+];
+
+const USEFUL = [
+  { title: 'Минпросвещения России', href: 'https://edu.gov.ru/' },
+  { title: 'Минобразования Пермского края', href: 'https://minobr.permkrai.ru/' },
+  { title: 'ВКонтакте', href: 'https://vk.com/politeh_kud' },
+];
+
+const MORE = [
+  { title: 'Институт развития образования Пермского края', href: 'http://iro.perm.ru/catalog.html?cid=7' },
+  { title: 'Минпросвещения во ВКонтакте', href: 'https://vk.com/minprosvet' },
+  { title: 'MAX', href: 'https://max.ru/id8107000417_gos' },
+];
 
 export function Footer() {
   return (
-    <footer className="mod-outer footer-wrapper border-t border-gray-border bg-primary text-white">
-      <div className="mod-inner mx-auto px-4 max-w-7xl py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
-          <div className="col-span-1 md:col-span-2">
-            <div className="font-museo font-bold text-xl mb-4">
-              Коми-Пермяцкий профессионально-педагогический колледж
-            </div>
-            <ul className="space-y-2 text-sm font-museo">
-              <li>
-                <Link to="/page/commoninfo/index" className="hover:underline">
-                  Сведения об образовательной организации
-                </Link>
-              </li>
-              <li>
-                <Link to="/page/applicants/admission" className="hover:underline">
-                  Абитуриентам
-                </Link>
-              </li>
-              <li>
-                <Link to="/page/students/info" className="hover:underline">
-                  Студентам
-                </Link>
-              </li>
-              <li>
-                <Link to="/prof" className="hover:underline">
-                  Профессионалитет
-                </Link>
-              </li>
-              <li>
-                <Link to="/champ" className="hover:underline">
-                  Чемпионат
-                </Link>
-              </li>
-              <li>
-                <Link to="/news" className="hover:underline">
-                  Новости
-                </Link>
-              </li>
-            </ul>
+    <footer className="bg-primary text-sm leading-[21px] text-white">
+      <div className="mod-inner py-11">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div>
+            <div className="mb-2 font-bold">Коми-Пермяцкий профессионально-педагогический колледж</div>
+            <div>619000, г. Кудымкар, ул. Плеханова, 24</div>
           </div>
           <div>
-            <div className="font-museo font-bold text-sm mb-3 uppercase tracking-wider">Полезные ссылки</div>
-            <ul className="space-y-2 text-sm font-museo">
-              <li>
-                <a
-                  href="https://edu.gov.ru/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:underline"
-                >
-                  <ExternalLink className="w-3 h-3" /> Министерство просвещения Российской Федерации
-                </a>
-              </li>
-              <li>
-                <a
-                  href="http://minobr.permkrai.ru/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:underline"
-                >
-                  <ExternalLink className="w-3 h-3" /> Министерство образования и науки Пермского края
-                </a>
-              </li>
-              <li>
-                <a
-                  href="http://iro.perm.ru/catalog.html?cid=7"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:underline"
-                >
-                  <ExternalLink className="w-3 h-3" />
-                  Институт развития образования Пермского края
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://vk.com/minprosvet"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:underline"
-                >
-                  <ExternalLink className="w-3 h-3" />
-                  Официальное сообщество Минпросвещения России во ВКонтакте
-                </a>
-              </li>
-            </ul>
+            <div className="font-bold">Разделы сайта</div>
+            {SECTIONS.map((l) => (
+              <Link key={l.to} to={l.to} className="block text-white hover:underline">{l.title}</Link>
+            ))}
           </div>
           <div>
-            <div className="font-museo font-bold text-sm mb-3 uppercase tracking-wider">Социальные сети</div>
-            <div className="flex gap-3">
-              <a
-                href="https://vk.com/politeh_kud"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 w-fit bg-white/10 px-3 py-2 rounded-lg hover:bg-white/20 transition-colors"
-              >
-                <span className="font-bold text-xs">VK</span>
-                <ExternalLink className="w-3 h-3" />
+            <div className="font-bold">Полезные ссылки</div>
+            {USEFUL.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="block text-white hover:underline">
+                {l.title}
               </a>
-              <a
-                href="https://max.ru/id8107000417_gos"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 w-fit bg-white/10 px-3 py-2 rounded-lg hover:bg-white/20 transition-colors"
-              >
-                <span className="font-bold text-xs">MAX</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-          </div>
-          <div className="flex flex-col justify-end md:justify-start">
-            <div className="font-museo font-bold text-sm mb-3 uppercase tracking-wider hidden md:block">
-              Навигация
-            </div>
-            <a
-              href="/sitemap"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors w-fit"
-            >
-              <MapIcon className="w-4 h-4" /> Карта сайта
-            </a>
+            ))}
           </div>
         </div>
-
-        <div className="border-t border-white/10 pt-8 mt-8">
-          <p className="text-sm font-museo text-white/70 text-center">
-            © 2014-2026 КПППК
-          </p>
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-white/70">
+          <span>© 2014-{new Date().getFullYear()} КПППК</span>
+          <Link to="/sitemap" className="text-white/70 hover:underline">Карта сайта</Link>
+          {MORE.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:underline">
+              {l.title}
+            </a>
+          ))}
         </div>
       </div>
     </footer>

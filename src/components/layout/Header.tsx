@@ -1,99 +1,72 @@
-import { useLocation, useNavigate, Link } from 'react-router-dom';
-import { useState } from 'react';
-import { Search, Mail, Phone, MapPin, Menu as MenuIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Menu as MenuIcon } from 'lucide-react';
 import { useMobileNav } from './MobileNavContext';
 
-const COLLEGE_NAME = 'Коми-Пермяцкий профессионально-педагогический колледж';
-const COLLEGE_SUB = 'Ордена знак Почёта';
+function readA11y() {
+  try {
+    return localStorage.getItem('a11y') === 'on';
+  } catch {
+    return false;
+  }
+}
 
 export function Header() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const [searchText, setSearchText] = useState('');
   const { toggle } = useMobileNav();
+  const [a11y, setA11y] = useState(readA11y);
 
-  const isHome = location.pathname === '/';
-
-  const goToSearch = () => {
-    navigate(`/search?text=${encodeURIComponent(searchText)}`);
-  };
+  useEffect(() => {
+    document.documentElement.classList.toggle('a11y', a11y);
+    try {
+      localStorage.setItem('a11y', a11y ? 'on' : 'off');
+    } catch {
+      /* хранилище недоступно */
+    }
+  }, [a11y]);
 
   return (
-    <div className={`header-wrapper ${!isHome ? 'densed' : ''}`}>
-      <header className="relative z-40 bg-white border-b border-gray-border">
-        <div className="mod-inner mx-auto px-4 max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-4">
-            {/* Left: logo + title */}
-            <div className="flex items-center gap-3 flex-shrink-0">
-              <Link to="/" className="header-logo flex items-center gap-2">
-                <img src="/logo.svg" alt="Логотип КПППК" className="h-10 w-auto" />
-              </Link>
-              <div>
-                <Link to="/" className="block text-xl font-museo font-bold text-primary leading-tight no-underline hover:no-underline">
-                  {COLLEGE_NAME}
-                </Link>
-                <div className="text-xs font-museo text-gray-600 mt-0.5">{COLLEGE_SUB}</div>
-              </div>
-            </div>
+    <header className="border-b border-line bg-white">
+      <div className="mod-inner flex min-h-[100px] flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
+        <Link to="/" className="flex min-w-0 flex-1 items-center gap-4 lg:max-w-[520px]">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white">
+            К
+          </span>
+          <span className="min-w-0">
+            <span className="block text-base font-bold leading-6 text-primary">
+              Коми-Пермяцкий профессионально-педагогический колледж
+            </span>
+            <span className="block text-[0.8125rem] text-ink-muted">ордена Знак Почёта</span>
+          </span>
+        </Link>
 
-            {/* Middle: search */}
-            <div className="flex-1 md:max-w-md hidden md:flex">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <input
-                  type="text"
-                  className="pl-10 pr-4 py-2 rounded-lg border border-gray-border bg-white text-primary placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent"
-                  placeholder="Поиск по сайту"
-                  value={searchText}
-                  onChange={(e) => setSearchText(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && goToSearch()}
-                />
-                <button
-                  type="button"
-                  onClick={goToSearch}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary"
-                >
-                  <Search className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
+        <address className="hidden text-[0.8125rem] not-italic leading-5 text-ink-muted lg:block">
+          г. Кудымкар, ул. Плеханова, 24
+          <br />
+          <a href="tel:+73426041108" className="text-ink-muted">+7 342 604 11 08</a> ·
+          <br />
+          <a href="mailto:kudkpppk@kudkpppk.permkrai.ru" className="text-ink-muted">
+            kudkpppk@kudkpppk.permkrai.ru
+          </a>
+        </address>
 
-            {/* Right: contacts */}
-            <div className="flex items-center gap-4 text-sm font-museo text-primary hidden md:flex">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4" />
-                <span className="max-w-[300px] truncate">
-                  619000 Пермский край, г. Кудымкар, ул. Плеханова, 24
-                </span>
-              </div>
-              <div className="h-6 w-px bg-gray-border mx-2" />
-              <div className="flex items-center gap-1">
-                <Phone className="w-4 h-4" />
-                <a href="tel:+7342041108" className="no-underline hover:underline">
-                  +7 342 604 11 08
-                </a>
-              </div>
-              <div className="h-6 w-px bg-gray-border mx-2" />
-              <div className="flex items-center gap-1">
-                <Mail className="w-4 h-4" />
-                <a href="mailto:kudkpppk@kudkpppk.permkrai.ru" className="no-underline hover:underline">
-                  kudkpppk@kudkpppk.permkrai.ru
-                </a>
-              </div>
-            </div>
+        <button
+          type="button"
+          onClick={() => setA11y((v) => !v)}
+          aria-pressed={a11y}
+          className="order-last w-full rounded-md border border-primary px-4 py-2 text-left text-[0.8125rem] font-semibold leading-5 text-primary hover:bg-band md:order-none md:w-auto md:max-w-[202px]"
+        >
+          {a11y ? 'Обычная версия' : 'Версия для слабовидящих'}
+        </button>
 
-            {/* Mobile: menu toggle */}
-            <button
-              type="button"
-              onClick={toggle}
-              className="md:hidden p-2 text-primary hover:bg-gray-100 rounded-lg"
-              aria-label="Меню"
-            >
-              <MenuIcon className="w-6 h-6" />
-            </button>
-          </div>
-        </div>
-      </header>
-    </div>
+        <button
+          type="button"
+          onClick={toggle}
+          className="rounded-lg p-2 text-primary hover:bg-band md:hidden"
+          aria-label="Меню"
+        >
+          <MenuIcon className="h-6 w-6" />
+        </button>
+      </div>
+    </header>
   );
 }

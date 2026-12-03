@@ -9,14 +9,19 @@ export default {
       // Цветовая палитра существующего сайта КПППК
       colors: {
         primary: {
-          DEFAULT: '#0B387A',
-          dark: '#082a5c',
+          DEFAULT: '#17366b',
+          dark: '#10284f',
           light: '#356ABA',
         },
         accent: {
           DEFAULT: '#4299FE',
           dark: '#356ABA',
         },
+        ink: { DEFAULT: '#1a2740', muted: '#4b5873' },
+        page: '#f6f7fb',
+        line: '#e1e5ee',
+        band: '#e7eef8',
+        photo: '#dde3ee',
         danger: {
           DEFAULT: '#FF0000',
           dark: '#B30000',
@@ -28,9 +33,9 @@ export default {
         },
       },
       fontFamily: {
-        museo: ['"Museo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        museo: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         rubik: ['"Rubik"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontWeight: {
         '100': '100',

@@ -1,170 +1,150 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
-import { Calendar, Clock } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { ImageCarousel } from '@/components/common/ImageCarousel';
-import { useNewsLanding, useProgramLanding } from '@/hooks/useApi';
-import { Loader } from '@/components/ui/Loader';
+import { useState, type FormEvent } from 'react';
+import { useNewsLanding, useProgramLanding, convertDate } from '@/hooks/useApi';
 import { mediaUrl, feedbackApi } from '@/services/api';
 
-const SCAMMERS_IMAGES = Array.from({ length: 10 }, (_, i) => `/assets/img/scammersinfo/${i + 1}.jpg`);
-const CYBER_IMAGES = Array.from({ length: 19 }, (_, i) => `/assets/img/cybersecurity/${i + 1}.jpg`);
+// TODO: впишите настоящие график работы и сроки приёма
+const ADMISSION_HOURS = '[ГРАФИК РАБОТЫ]';
+const ADMISSION_DATES = '[СРОКИ ПРИЁМА]';
+// TODO: проверьте, куда должна вести ссылка «Перейти к сервисам»
+const SUPPORT_LINK = '/page/students/support';
 
-const LANDING_EVENTS = [
-  {
-    title: 'Открытый семинар по образованию: «Ребенок для утопии. Опыт воспитания в 1920-1930-х гг.»',
-    date: 'Сегодня',
-    time: '16:00',
-    to: '/events/1',
-  },
-  {
-    title: 'XI Международная научно-практическая конференция по спортивному менеджменту и праву «Сохранение целостности международной ...»',
-    date: 'Завтра',
-    time: '16:00',
-    to: '/events/2',
-  },
-  {
-    title: 'Семинар Центра трансфера и управления социально-экономической информацией: «Презентация ALGOPACK: инновационного ...»',
-    date: '19 ноября',
-    time: '16:00',
-    to: '/events/3',
-  },
+// Примеры из макета: видны только при `npm run dev`, когда бэкенд не отвечает
+const DEMO_PROGRAMS = [
+  'Мастер отделочных строительных и декоративных работ',
+  'Сетевое и системное администрирование',
+  'Электромонтажник по силовым сетям и электрооборудованию',
+  'Дошкольное образование',
+  'Поварское и кондитерское дело',
 ];
+const DEMO_NEWS = [
+  'Конкурс профмастерства по специальности «Сварочное производство»',
+  'Про нулевой баланс отходов слышали? Рассказываем...',
+  'Родители оценили работу секции по баскетболу',
+  'Фестиваль-конкурс продолжается: студенты познакомились с искусством заваривания чая',
+];
+
+const PROGRAM_CARD = 'box flex items-center px-6 py-6 text-base font-semibold leading-6 no-underline transition-shadow hover:shadow-md';
 
 export function Landing() {
   const { data: news, isPending: newsPending } = useNewsLanding();
   const { data: programs, isPending: programsPending } = useProgramLanding();
 
+  const programCards = programs?.length
+    ? programs.slice(0, 5).map((p) => ({ key: p.id, name: p.name, to: `/programs/${p.id}` }))
+    : import.meta.env.DEV && !programsPending
+      ? DEMO_PROGRAMS.map((name, i) => ({ key: i, name, to: '/page/applicants/professions' }))
+      : [];
+
+  const newsCards = news?.length
+    ? news.slice(0, 4).map((n) => ({
+        key: n.id, title: n.title, to: `/news/${n.id}`, image: mediaUrl(n.image), date: convertDate(n.created_at),
+      }))
+    : import.meta.env.DEV && !newsPending
+      ? DEMO_NEWS.map((title, i) => ({ key: i, title, to: '/news', image: '', date: '[ДАТА]' }))
+      : [];
+
   return (
-    <div className="landing-page">
-      {/* Hero / slider */}
-      <section className="mod-outer slider-wrapper">
-        <div className="mod-inner">
-          <div className="relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-border" style={{ minHeight: '320px' }}>
-            <div className="absolute inset-0 flex items-center justify-center text-gray-500 font-museo text-lg">
-              Баннеры głównой страницы (настроить через эндпоинт /api/slider)
-            </div>
+    <main>
+      {/* Поступающим */}
+      <section className="mod-inner grid items-center gap-8 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,456px)] md:pt-14">
+        <div>
+          <div className="mb-5 text-sm font-semibold uppercase tracking-wider text-ink-muted">Поступающим</div>
+          <h1 className="max-w-[560px] text-[2.25rem] font-bold leading-[1.1] md:text-[2.875rem]">
+            Выбери профессию в Кудымкаре
+          </h1>
+          <p className="mt-4 max-w-[520px] text-lg leading-[27px] text-ink-muted">
+            Специальности и профессии, сроки приёма и список документов собраны в одном разделе.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link to="/page/applicants/admission" className="cta-fill">Правила приёма</Link>
+            <Link to="/page/applicants/professions" className="cta-line">Все специальности</Link>
           </div>
         </div>
-      </section>
-
-      {/* Information security carousel */}
-      <section className="cyber-security-wrapper py-12 bg-[#4299fe]">
-        <div className="mod-inner mx-auto px-4 max-w-7xl">
-          <div className="landing-title is-white mb-8">Кибербезопасность</div>
-          <ImageCarousel images={CYBER_IMAGES} height="260px" autoplayDelay={4000} />
+        <div className="box p-7 text-[0.9375rem] leading-[1.5] text-ink-muted">
+          <h2 className="mb-3 text-base text-ink">Приёмная комиссия</h2>
+          <p>Телефон: +7 342 604 11 08</p>
+          <p>Адрес: ул. Плеханова, 24</p>
+          <p>{ADMISSION_HOURS}</p>
+          <p>{ADMISSION_DATES}</p>
         </div>
       </section>
 
-      {/* Scammers info carousel */}
-      <section className="scammers-info-wrapper py-12 bg-[#eee]">
-        <div className="mod-inner mx-auto px-4 max-w-7xl">
-          <div className="landing-title mb-8">Осторожно, мошенники</div>
-          <ImageCarousel images={SCAMMERS_IMAGES} height="200px" autoplayDelay={4000} />
+      {/* Меры поддержки */}
+      <section className="bg-band">
+        <div className="mod-inner flex flex-wrap items-center justify-between gap-3 py-4 text-[0.9375rem]">
+          <div><b className="font-semibold">Меры поддержки</b> участников СВО и членов их семей</div>
+          <Link to={SUPPORT_LINK} className="font-semibold text-primary no-underline hover:underline">
+            Перейти к сервисам →
+          </Link>
         </div>
       </section>
 
-      {/* News */}
-      <section className="news-wrapper py-12">
-        <div className="mod-outer">
-          <div className="mod-inner mx-auto px-4 max-w-7xl">
-            <div className="flex items-center justify-between mb-6">
-              <div className="landing-title">Новости</div>
-              <Link to="/news" className="btn btn-light text-sm">Показать все новости</Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {newsPending ? (
-                <div className="col-span-4 h-40 flex items-center justify-center"><Loader size={32} /></div>
-              ) : (
-                (news ?? []).map((n) => (
-                  <Link
-                    key={n.id}
-                    to={`/news/${n.id}`}
-                    className="new-item block bg-white border border-gray-border rounded-xl overflow-hidden hover:shadow-md transition-all no-underline group"
-                  >
-                    <div className="new-pic-wrapper h-40 bg-gray-100 overflow-hidden">
-                      <img src={mediaUrl(n.image)} alt={n.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                    </div>
-                    <div className="p-4">
-                      <h3 className="font-museo font-bold text-primary text-base mb-1 line-clamp-2">{n.title}</h3>
-                    </div>
-                  </Link>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Programs */}
-      <section className="programs-wrapper py-12 bg-[#f8f8f8]">
-        <div className="mod-outer">
-          <div className="mod-inner mx-auto px-4 max-w-7xl">
-            <div className="landing-title mb-8">Мы обучаем по специальностям:</div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {programsPending ? (
-                <div className="col-span-3 h-40 flex items-center justify-center"><Loader size={32} /></div>
-              ) : [
-                ...((programs ?? []).slice(0, 5).map((p) => (
-                  <div key={p.id} className="program-item bg-white border border-gray-border rounded-xl p-5 flex flex-col h-full">
-                    <div className="program-icon-wrapper w-12 h-12 rounded-lg bg-primary-light flex items-center justify-center mb-3 text-white font-bold text-xs font-museo">
-                      {p.code.slice(0, 2)}
-                    </div>
-                    <div className="program-name font-museo font-semibold text-primary text-base leading-tight mb-2">{p.name}</div>
-                    <div className="mt-auto text-sm text-gray-600 font-museo">{p.description}</div>
-                  </div>
-                ))),
-                <Link
-                  to="/page/applicants/professions"
-                  className="program-item flex items-center justify-center gap-2 bg-white border border-gray-border rounded-xl p-5 hover:bg-gray-muted transition-colors"
-                >
-                  <span>Все программы</span>
-                </Link>,
-              ]}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Events */}
-      <section className="events-wrapper py-12">
-        <div className="mod-outer">
-          <div className="mod-inner mx-auto px-4 max-w-7xl">
-            <div className="landing-title is-white mb-8">Мероприятия</div>
-            <div className="space-y-3">
-              {LANDING_EVENTS.map((ev) => (
-                <Link
-                  key={ev.to}
-                  to={ev.to}
-                  className="event-item flex items-start gap-4 p-4 bg-white border border-gray-border rounded-xl hover:bg-gray-50 transition-colors no-underline"
-                >
-                  <div className="event-datetime flex flex-col gap-1 flex-shrink-0 w-20">
-                    <div className="event-date flex items-center gap-1.5 text-sm font-museo text-primary">
-                      <Calendar className="w-3.5 h-3.5 shrink-0" /> {ev.date}
-                    </div>
-                    <div className="event-time flex items-center gap-1.5 text-sm font-museo text-gray-600">
-                      <Clock className="w-3.5 h-3.5 shrink-0" /> {ev.time}
-                    </div>
-                  </div>
-                  <div className="event-title text-sm font-museo text-gray-800 leading-relaxed">{ev.title}</div>
-                </Link>
+      {/* Специальности */}
+      <section className="mod-inner pt-16">
+        <h2 className="h-section">Специальности и профессии</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {programsPending
+            ? Array.from({ length: 5 }, (_, i) => <div key={i} className="skeleton h-[98px]" />)
+            : programCards.map((p) => (
+                <Link key={p.key} to={p.to} className={`${PROGRAM_CARD} text-ink`}>{p.name}</Link>
               ))}
-              <Link to="/events" className="btn btn-light text-sm mt-4">Показать все мероприятия</Link>
-            </div>
-          </div>
+          <Link to="/page/applicants/professions" className={`${PROGRAM_CARD} min-h-[74px] !bg-primary text-white`}>
+            Все программы →
+          </Link>
         </div>
       </section>
 
-      {/* Feedback */}
-      <section className="feedback-wrapper py-12">
-        <div className="mod-outer">
-          <div className="mod-inner mx-auto px-4 max-w-7xl">
-            <div className="landing-title mb-8">Обратная связь</div>
-            <FeedbackForm />
-          </div>
+      {/* Новости */}
+      <section className="mod-inner pt-20">
+        <h2 className="h-section">Новости</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {newsPending && Array.from({ length: 4 }, (_, i) => <div key={i} className="skeleton h-[290px]" />)}
+          {newsCards.map((n) => (
+            <Link key={n.key} to={n.to} className="box block overflow-hidden text-ink no-underline transition-shadow hover:shadow-md">
+              <div className="flex h-[140px] items-center justify-center bg-photo text-[0.8125rem] text-ink-muted">
+                {n.image ? <img src={n.image} alt="" className="h-full w-full object-cover" /> : 'фото'}
+              </div>
+              <div className="p-4">
+                <div className="text-xs text-ink-muted">{n.date}</div>
+                <h3 className="mt-1 line-clamp-4 text-base font-semibold leading-6 text-ink">{n.title}</h3>
+              </div>
+            </Link>
+          ))}
+        </div>
+        {!newsPending && newsCards.length === 0 && <p className="text-ink-muted">Новости пока недоступны.</p>}
+        <Link to="/news" className="cta-line mt-6">Все новости</Link>
+      </section>
+
+      {/* Обратная связь */}
+      <section className="mod-inner pb-16 pt-20">
+        <h2 className="h-section">Обратная связь</h2>
+        <div className="grid gap-8 md:grid-cols-2">
+          <FeedbackForm />
+          <CollegeMap />
         </div>
       </section>
-    </div>
+    </main>
+  );
+}
+
+function CollegeMap() {
+  const [shown, setShown] = useState(false);
+  const box = 'min-h-[320px] w-full overflow-hidden rounded-[10px] border border-line bg-photo';
+
+  if (shown) {
+    return (
+      <iframe
+        title="Колледж на карте"
+        src={`https://yandex.ru/map-widget/v1/?mode=search&z=16&text=${encodeURIComponent('Кудымкар, улица Плеханова, 24')}`}
+        className={`${box} h-full`}
+      />
+    );
+  }
+  return (
+    <button type="button" onClick={() => setShown(true)} className={`${box} p-4 text-[0.8125rem] text-ink-muted`}>
+      Карта: ул. Плеханова, 24 (загрузка по клику)
+    </button>
   );
 }
 
@@ -184,7 +164,7 @@ function FeedbackForm() {
     return true;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!isValid()) return;
     setStatus('sending');
@@ -201,51 +181,24 @@ function FeedbackForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-12 gap-6">
-      <div className="md:col-span-7">
-        <input
-          type="text"
-          placeholder="Ваше имя"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="w-full px-4 py-2.5 rounded-lg border border-gray-border bg-white text-primary placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent mb-3"
-        />
-        <input
-          type="email"
-          placeholder="Ваш e-mail"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full px-4 py-2.5 rounded-lg border border-gray-border bg-white text-primary placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent mb-3"
-        />
-        <textarea
-          placeholder="Сообщение"
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          rows={4}
-          className="w-full px-4 py-2.5 rounded-lg border border-gray-border bg-white text-primary placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent"
-        />
-        {errMsg && (
-          <div className="mt-3 text-sm text-danger">{errMsg}</div>
-        )}
-      </div>
-      <div className="md:col-span-5 flex flex-col justify-between md:justify-end gap-4">
-        <div className="aspect-[4/3] rounded-xl border border-gray-border bg-gray-100 flex items-center justify-center text-gray-400 font-museo text-sm">
-          Карта места нахождения колледжа
-        </div>
-        <Button type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Отправка…' : 'Отправить'}
-        </Button>
-      </div>
-      {status === 'ok' && (
-        <div className="col-span-full mt-4 p-3 rounded-lg bg-green-50 text-green-800 text-sm font-museo">
-          Сообщение отправлено. Спасибо!
-        </div>
-      )}
-      {status === 'error' && (
-        <div className="col-span-full mt-4 p-3 rounded-lg bg-red-50 text-red-800 text-sm font-museo">
-          {errMsg}
-        </div>
-      )}
+    <form onSubmit={handleSubmit} noValidate className="box p-6 text-sm font-semibold">
+      <label className="block">
+        Ваше имя
+        <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="field" />
+      </label>
+      <label className="mt-4 block">
+        E-mail
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field" />
+      </label>
+      <label className="mt-4 block">
+        Сообщение
+        <textarea rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className="field" />
+      </label>
+      {errMsg && <div role="alert" className="mt-3 text-danger-dark">{errMsg}</div>}
+      {status === 'ok' && <div role="status" className="mt-3 text-green-800">Сообщение отправлено. Спасибо!</div>}
+      <button type="submit" disabled={status === 'sending'} className="cta-fill mt-4">
+        {status === 'sending' ? 'Отправка…' : 'Отправить'}
+      </button>
     </form>
   );
 }
