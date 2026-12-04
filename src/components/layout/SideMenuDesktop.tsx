@@ -18,7 +18,7 @@ export function SideMenuDesktop({ navlinks }: Props) {
               key={link.url}
               to={link.url}
               className={`
-                sidemenu-link block px-4 py-3 text-sm font-museo rounded-lg transition-colors
+                sidemenu-link block px-3 py-2 text-sm leading-5 no-underline font-museo rounded-lg transition-colors
                 ${location.pathname === link.url ? 'bg-accent text-white' : 'text-gray-700 hover:bg-gray-muted hover:text-accent'}
               `}
             >

@@ -144,3 +144,54 @@
     text-wrap: balance;
   }
 }
+
+/* Оформление HTML, который редакторы вставляют в админке (инфостраницы) */
+@layer components {
+  .cms {
+    @apply overflow-x-auto text-base leading-7 text-gray-700;
+    overflow-wrap: break-word;
+  }
+  .cms > :first-child { margin-top: 0 !important; }
+  .cms h1, .cms h2 { @apply mb-3 mt-8 text-xl leading-snug; }
+  .cms h3, .cms h4, .cms h5, .cms h6 { @apply mb-3 mt-8 text-lg leading-snug; }
+  .cms p { @apply my-3; }
+  .cms ul { @apply my-3 list-disc pl-6; }
+  .cms ol { @apply my-3 list-decimal pl-6; }
+  .cms li { @apply my-1; }
+  .cms hr { @apply my-5 border-gray-border; }
+  .cms img { @apply h-auto max-w-full rounded-lg; }
+
+  .cms table {
+    @apply my-4 w-full min-w-[520px] overflow-hidden rounded-xl text-[15px] leading-6;
+    border: 1px solid #dbe5f3 !important;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .cms th, .cms td {
+    @apply px-4 py-3 align-top;
+    border: 0 !important;
+    border-top: 1px solid #dbe5f3 !important;
+    text-align: left !important;
+    height: auto !important;
+  }
+  .cms table > :first-child > tr:first-child > * { border-top: 0 !important; }
+  /* первая строка считается заголовком таблицы */
+  .cms th,
+  .cms table > tbody:first-of-type:first-child > tr:first-child:not(:last-child) > td {
+    @apply bg-[#f1f6ff] py-2 text-sm font-bold text-primary;
+  }
+  .cms th p, .cms td p { @apply m-0; }
+}
+
+/* Таблицы с контактами: одинаковые колонки на всех карточках */
+@layer components {
+  .cms table:has(a[href^="mailto:"]) {
+    @apply min-w-[660px];
+    table-layout: fixed;
+  }
+  .cms table:has(a[href^="mailto:"]) td > * {
+    width: auto !important;
+  }
+}

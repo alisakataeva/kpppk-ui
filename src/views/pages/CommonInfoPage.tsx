@@ -2,7 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { usePageGroup } from '@/hooks/useApi';
 import { Loader } from '@/components/ui/Loader';
 import { NotFound } from '@/components/common/NotFound';
-import { SideMenu } from '@/components/layout/SideMenu';
+import { SideMenuDesktop } from '@/components/layout/SideMenuDesktop';
 import type { SideMenuItem } from '@/types';
 
 export function CommonInfoPage() {
@@ -31,21 +31,28 @@ export function CommonInfoPage() {
         </div>
       </div>
 
-      <div className="page-wrapper">
-        <div className="mod-inner mx-auto px-4 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <aside className="lg:col-span-3 hidden lg:block">
-              <SideMenu navlinks={menu as unknown as SideMenuItem[]} />
+      <div className="page-wrapper bg-[#f9f7f8] py-6 md:py-8">
+        <div className="mod-inner">
+          {/* На узких экранах разделы сворачиваются в список */}
+          <details key={currentPage.url} className="mb-4 rounded-xl border border-gray-border bg-white lg:hidden">
+            <summary className="cursor-pointer px-4 py-3 font-bold">Разделы: {groupName}</summary>
+            <nav className="border-t border-gray-border p-2">
+              {(menu ?? []).map((p) => (
+                <Link key={p.url} to={p.url} className="block rounded-lg px-3 py-2 text-sm text-gray-700">
+                  {p.title}
+                </Link>
+              ))}
+            </nav>
+          </details>
+
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <aside className="hidden rounded-2xl bg-white p-2 shadow-sm lg:col-span-3 lg:block">
+              <SideMenuDesktop navlinks={menu as unknown as SideMenuItem[]} />
             </aside>
-            <div className="lg:col-span-9">
-              <h1 className="font-museo font-bold text-2xl md:text-3xl text-primary mb-6">
-                {currentPage.title}
-              </h1>
-              <div
-                className="page content prose prose-lg text-gray-700 font-museo leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: currentPage.content }}
-              />
-            </div>
+            <article className="min-w-0 rounded-2xl bg-white p-5 shadow-sm md:p-8 lg:col-span-9">
+              <h1 className="mb-6 text-2xl md:text-3xl">{currentPage.title}</h1>
+              <div className="page cms !mb-0" dangerouslySetInnerHTML={{ __html: currentPage.content }} />
+            </article>
           </div>
         </div>
       </div>
