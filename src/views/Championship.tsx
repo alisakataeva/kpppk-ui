@@ -1,3 +1,4 @@
+import { img } from '@/lib/assets';
 import { Link } from 'react-router-dom';
 
 export function Championship() {
@@ -6,7 +7,7 @@ export function Championship() {
       <div className="mod-inner mx-auto px-4 max-w-3xl">
         <div className="champ-logo mb-6 text-center">
           <a href="https://pro.firpo.ru/" target="_blank" rel="noopener noreferrer" className="no-underline">
-            <img src="/assets/img/champ-logo.png" alt="Чемпионат" className="h-16 w-auto block mx-auto" />
+            <img src={img('champ-logo.png')} alt="Чемпионат" className="h-16 w-auto block mx-auto" />
           </a>
         </div>
 
@@ -56,7 +57,7 @@ export function Championship() {
 
         <div className="champ-join mb-10 text-center">
           <a href="https://pro.firpo.ru/" target="_blank" rel="noopener noreferrer" className="no-underline inline-block">
-            <img src="/assets/img/champ-join.png" alt="Присоединиться" className="h-20 w-auto" />
+            <img src={img('champ-join.png')} alt="Присоединиться" className="h-20 w-auto" />
           </a>
         </div>
 

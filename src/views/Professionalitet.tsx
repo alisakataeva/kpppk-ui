@@ -1,3 +1,4 @@
+import { img } from '@/lib/assets';
 import { GraduationCap } from 'lucide-react';
 
 export function Professionalitet() {
@@ -5,7 +6,7 @@ export function Professionalitet() {
     <div className="professionalitet py-12">
       <div className="mod-inner mx-auto px-4 max-w-3xl">
         <div className="prof-logo mb-6">
-          <img src="/assets/img/about-profi.svg" alt="Профессионалитет" className="h-24 w-auto block mx-auto" />
+          <img src={img('about-profi.svg')} alt="Профессионалитет" className="h-24 w-auto block mx-auto" />
         </div>
         <div className="prof-thesis mb-6 flex items-start gap-2 text-lg font-museo text-primary leading-relaxed">
           <GraduationCap className="w-5 h-5 text-accent mt-0.5 shrink-0" />

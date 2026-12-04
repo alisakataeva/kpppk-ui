@@ -13,9 +13,13 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
-    // JS и CSS собираются с хешами в именах. После `npm run build` скриптом
-    // scripts/copy-to-django.sh файлы копируются в mysite/static/assets/
-    // под фиксированными именами index.js / index.css, которые уже заданы
-    // в шаблоне Django mysite/templates/index.html.
+    rollupOptions: {
+      output: {
+        // постоянные имена, как в шаблоне Django mysite/templates/index.html
+        entryFileNames: 'assets/index.js',
+        assetFileNames: (asset) =>
+          asset.names.some((n) => n.endsWith('.css')) ? 'assets/index.css' : 'assets/[name]-[hash][extname]',
+      },
+    },
   },
 });
