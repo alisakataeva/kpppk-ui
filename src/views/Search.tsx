@@ -48,7 +48,7 @@ export function Search() {
         <h1 className="font-museo font-bold text-2xl text-primary mb-4">Результаты поиска:</h1>
 
         {isPending ? (
-          <div className="flex items-center justify-center min-h-[200px]"><Loader size={36} /></div>
+          <div className="flex items-center justify-center min-h-[200px]"><Loader size={36} wrapperClassName="pt-0" /></div>
         ) : results && results.length > 0 ? (
           <div className="search-results space-y-3">
             {results.map((res, ix) => (

@@ -42,7 +42,7 @@ export function Landing() {
         <div className="wide">
           <h2 className="old-title">Новости</h2>
           {newsPending ? (
-            <Loader size={32} />
+            <Loader size={32} wrapperClassName="pt-6" />
           ) : (
             <div className="grid gap-x-8 gap-y-5 px-4 pt-5 sm:grid-cols-2 lg:grid-cols-4">
               {(news ?? []).slice(0, 8).map((n) => (
