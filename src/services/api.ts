@@ -1,5 +1,5 @@
 import type {
-  Slider,
+  SliderListResponse,
   NewsPaginationResponse,
   NewsListResponse,
   NewsDetailResponse,
@@ -93,13 +93,10 @@ export const feedbackApi = {
 };
 
 /*------------------------------------------------------------------
-  Слайдер (заглушка под будущий эндпоинт /api/slider).
-  Бэкенд сейчас не отдаёт слайдер — возвращаем пустой массив,
-  чтобы лендинг не падал. Реализацию можно добавить в Django Ninja
-  без изменения фронтенда.
+  Слайдер главной страницы (POST /api/slider)
 ------------------------------------------------------------------*/
 export const sliderApi = {
-  list: async (): Promise<Slider[]> => [],
+  list: () => request<SliderListResponse>('/slider'),
 };
 
 /*------------------------------------------------------------------

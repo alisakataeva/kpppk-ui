@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, Baby, Bug, GraduationCap, Hammer, Utensils, Wrench } from 'lucide-react';
 import { Loader } from '@/components/ui/Loader';
-import { useNewsLanding, useProgramLanding } from '@/hooks/useApi';
+import { useNewsLanding, useProgramLanding, useSlider } from '@/hooks/useApi';
+import { HeroSlider, SLIDE_ASPECT } from '@/components/slider/HeroSlider';
 import { mediaUrl, feedbackApi } from '@/services/api';
 import { img } from '@/lib/assets';
 
@@ -20,16 +21,19 @@ const CIRCLE = 'mx-auto mb-4 flex h-[100px] w-[100px] items-center justify-cente
 export function Landing() {
   const { data: news, isPending: newsPending } = useNewsLanding();
   const { data: programs, isPending: programsPending } = useProgramLanding();
+  const { data: slides, isPending: sliderPending } = useSlider();
 
   return (
     <main>
       {/* Слайдер */}
       <section className="py-0 md:pb-10">
-        <picture>
-          <source media="(min-width: 768px)" srcSet={img('slider.png')} />
-          <img src={img('mb_slider_1.png')} alt="Меры поддержки участников СВО и членов их семей" className="mx-auto w-full max-w-[1620px]" />
-        </picture>
-        <img src={img('mb_slider_2.png')} alt="Сервисы поддержки для участников СВО" className="w-full md:hidden" />
+        {sliderPending ? (
+          <div className={`mx-auto w-full max-w-[1620px] animate-pulse bg-gray-100 ${SLIDE_ASPECT}`} />
+        ) : slides && slides.length > 0 ? (
+          <HeroSlider slides={slides} />
+        ) : (
+          <StaticBanner />
+        )}
       </section>
 
       {/* Новости */}
@@ -98,6 +102,22 @@ export function Landing() {
         </div>
       </section>
     </main>
+  );
+}
+
+/**
+ * Запасной вариант, пока в админке нет ни одного активного слайда
+ * (или API недоступен): прежние статичные баннеры.
+ */
+function StaticBanner() {
+  return (
+    <>
+      <picture>
+        <source media="(min-width: 768px)" srcSet={img('slider.png')} />
+        <img src={img('mb_slider_1.png')} alt="Меры поддержки участников СВО и членов их семей" className="mx-auto w-full max-w-[1620px]" />
+      </picture>
+      <img src={img('mb_slider_2.png')} alt="Сервисы поддержки для участников СВО" className="w-full md:hidden" />
+    </>
   );
 }
 

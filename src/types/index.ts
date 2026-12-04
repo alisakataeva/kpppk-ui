@@ -35,11 +35,21 @@ export interface Event {
   time: string;
 }
 
+export type SlideKind = 'image' | 'text';
+export type SlideTheme = 'blue' | 'dark' | 'light';
+
 export interface Slider {
-  image_desktop: string;
-  image_mobile: string;
-  order: number;
+  id: number;
+  kind: SlideKind;
+  image_desktop: string | null;
+  image_mobile: string | null;
+  title: string;
+  text: string;
+  button_text: string;
+  theme: SlideTheme;
   url: string;
+  order: number;
+  is_active: boolean;
 }
 
 export interface FileItem {
@@ -96,6 +106,10 @@ export interface NewsListResponse extends BaseApiResponse {
 
 export interface NewsDetailResponse extends BaseApiResponse {
   news_detail: News;
+}
+
+export interface SliderListResponse extends BaseApiResponse {
+  slider_list: Slider[] | null;
 }
 
 export interface ProgramListResponse extends BaseApiResponse {

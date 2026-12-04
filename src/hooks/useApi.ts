@@ -87,6 +87,8 @@ export function useSlider() {
   return useQuery({
     queryKey: ['slider'],
     queryFn: () => sliderApi.list(),
+    select: (data) =>
+      [...(data.slider_list ?? [])].sort((a, b) => a.order - b.order || a.id - b.id),
   });
 }
 
