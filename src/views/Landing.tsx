@@ -26,9 +26,9 @@ export function Landing() {
   return (
     <main>
       {/* Слайдер */}
-      <section className="py-0 md:pb-10">
+      <section>
         {sliderPending ? (
-          <div className={`mx-auto w-full max-w-[1620px] animate-pulse bg-gray-100 ${SLIDE_ASPECT}`} />
+          <div className={`w-full animate-pulse bg-gray-100 ${SLIDE_ASPECT}`} />
         ) : slides && slides.length > 0 ? (
           <HeroSlider slides={slides} />
         ) : (
@@ -111,13 +111,13 @@ export function Landing() {
  */
 function StaticBanner() {
   return (
-    <>
+    <div className="md:pb-10">
       <picture>
         <source media="(min-width: 768px)" srcSet={img('slider.png')} />
         <img src={img('mb_slider_1.png')} alt="Меры поддержки участников СВО и членов их семей" className="mx-auto w-full max-w-[1620px]" />
       </picture>
       <img src={img('mb_slider_2.png')} alt="Сервисы поддержки для участников СВО" className="w-full md:hidden" />
-    </>
+    </div>
   );
 }
 

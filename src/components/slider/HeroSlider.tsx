@@ -41,8 +41,10 @@ export function HeroSlider({ slides }: { slides: Slider[] }) {
   const next = useCallback(() => embla?.scrollNext(), [embla]);
 
   return (
+    // Слайдер на всю ширину экрана; на очень широких мониторах по бокам продолжается тёмно-синий фон
+    <div className="bg-primary">
     <div
-      className="relative mx-auto w-full max-w-[1620px]"
+      className="relative mx-auto w-full max-w-[2400px]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Главные новости"
@@ -82,7 +84,7 @@ export function HeroSlider({ slides }: { slides: Slider[] }) {
             <ChevronRight className="h-6 w-6" />
           </button>
 
-          <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2">
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-black/25 px-2 py-0.5 backdrop-blur-sm md:bottom-4">
             {slides.map((slide, i) => (
               <button
                 key={slide.id}
@@ -102,6 +104,7 @@ export function HeroSlider({ slides }: { slides: Slider[] }) {
           </div>
         </>
       )}
+    </div>
     </div>
   );
 }
