@@ -33,13 +33,13 @@ export function Footer() {
           <div>
             <div className="font-bold">Разделы сайта:</div>
             {SECTIONS.map(([title, to]) => (
-              <Link key={to} to={to} className="block text-white hover:underline">{title}</Link>
+              <Link key={to} to={to} className="block text-white hover:opacity-80">{title}</Link>
             ))}
           </div>
           <div>
             <div className="font-bold">Полезные ссылки:</div>
             {USEFUL.map(([title, href]) => (
-              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="block text-white hover:underline">
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="block text-white hover:opacity-80">
                 {title}
               </a>
             ))}

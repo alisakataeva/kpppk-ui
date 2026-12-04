@@ -31,8 +31,8 @@ export function CommonInfoPage() {
         </div>
       </div>
 
-      <div className="page-wrapper bg-[#f9f7f8] py-6 md:py-8">
-        <div className="mod-inner">
+      <div className="page-wrapper bg-white pb-16 pt-3">
+        <div className="mx-auto w-full max-w-[1432px] px-4">
           {/* На узких экранах разделы сворачиваются в список */}
           <details key={currentPage.url} className="mb-4 rounded-xl border border-gray-border bg-white lg:hidden">
             <summary className="cursor-pointer px-4 py-3 font-bold">Разделы: {groupName}</summary>
@@ -45,12 +45,12 @@ export function CommonInfoPage() {
             </nav>
           </details>
 
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            <aside className="hidden rounded-2xl bg-white p-2 shadow-sm lg:col-span-3 lg:block">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[350px_minmax(0,1fr)]">
+            <aside className="hidden lg:block">
               <SideMenuDesktop navlinks={menu as unknown as SideMenuItem[]} />
             </aside>
-            <article className="min-w-0 rounded-2xl bg-white p-5 shadow-sm md:p-8 lg:col-span-9">
-              <h1 className="mb-6 text-2xl md:text-3xl">{currentPage.title}</h1>
+            <article className="min-w-0">
+              <h1 className="mb-6 text-2xl text-black md:text-3xl">{currentPage.title}</h1>
               <div className="page cms !mb-0" dangerouslySetInnerHTML={{ __html: currentPage.content }} />
             </article>
           </div>

@@ -9,7 +9,7 @@ export function SideMenuDesktop({ navlinks }: Props) {
   const location = useLocation();
   return (
     <aside className="sidemenu hidden md:block">
-      <nav className="space-y-1">
+      <nav className="space-y-px">
         {navlinks
           .slice()
           .sort((a, b) => a.order - b.order)
@@ -18,8 +18,8 @@ export function SideMenuDesktop({ navlinks }: Props) {
               key={link.url}
               to={link.url}
               className={`
-                sidemenu-link block px-3 py-2 text-sm leading-5 no-underline font-museo rounded-lg transition-colors
-                ${location.pathname === link.url ? 'bg-accent text-white' : 'text-gray-700 hover:bg-gray-muted hover:text-accent'}
+                sidemenu-link block px-3 py-1.5 text-xs font-bold uppercase leading-[19px] transition-colors
+                ${location.pathname === link.url ? 'bg-primary-light text-white' : 'bg-[#f9f7f8] text-gray-800 hover:text-accent'}
               `}
             >
               {link.title}

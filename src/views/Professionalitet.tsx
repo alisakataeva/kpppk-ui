@@ -110,16 +110,16 @@ export function Professionalitet() {
         <div className="prof-info mb-4 text-gray-700 font-museo">Информационные ресурсы:</div>
         <div className="space-y-2 mb-8">
           <div className="prof-info">
-            <a href="https://япроф.рф" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline no-underline">Официальный сайт ФП «Профессионалитет»</a>
+            <a href="https://япроф.рф" target="_blank" rel="noopener noreferrer" className="text-accent no-underline">Официальный сайт ФП «Профессионалитет»</a>
           </div>
           <div className="prof-info">
-            <a href="https://edu.gov.ru/activity/main_activities/additional_vocational_education/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline no-underline">Сайт Минпросвещения России</a>
+            <a href="https://edu.gov.ru/activity/main_activities/additional_vocational_education/" target="_blank" rel="noopener noreferrer" className="text-accent no-underline">Сайт Минпросвещения России</a>
           </div>
           <div className="prof-info">
-            <a href="https://firpo.ru/activities/projects/federalnyy-proekt-professionalitet/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline no-underline">ФИРПО</a>
+            <a href="https://firpo.ru/activities/projects/federalnyy-proekt-professionalitet/" target="_blank" rel="noopener noreferrer" className="text-accent no-underline">ФИРПО</a>
           </div>
           <div className="prof-info">
-            <a href="https://vk.com/politeh_kud" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline no-underline">Сообщество в Вконтакте</a>
+            <a href="https://vk.com/politeh_kud" target="_blank" rel="noopener noreferrer" className="text-accent no-underline">Сообщество в Вконтакте</a>
           </div>
         </div>
 
@@ -131,7 +131,7 @@ export function Professionalitet() {
             href="https://cc177577.tw1.ru/media/files/Соглашение_профессионалитет_ПППК_.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent hover:underline no-underline"
+            className="text-accent no-underline"
           >
             Соглашение о партнерстве в целях создания и развития образовательных кластеров среднего профессионального образования
           </a>

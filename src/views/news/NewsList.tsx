@@ -52,7 +52,7 @@ export function NewsList() {
                   <div className="news-block-text text-sm text-gray-700 font-museo line-clamp-3 mb-3">
                     {(n.text ?? '').replace(/\n/g, ' ').slice(0, 220)}…
                   </div>
-                  <Link to={`/news/${n.id}`} className="text-sm font-museo text-accent font-medium no-underline hover:underline">
+                  <Link to={`/news/${n.id}`} className="text-sm font-museo text-accent font-medium no-underline">
                     Читать далее →
                   </Link>
                 </div>

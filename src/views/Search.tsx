@@ -56,7 +56,7 @@ export function Search() {
                 <div className="search-result-num inline-block w-5 h-5 rounded-full bg-primary text-white text-xs font-bold font-museo flex items-center justify-center mr-2">
                   {ix + 1}
                 </div>
-                <a href={res.url} className="search-result-link font-museo text-accent font-medium no-underline hover:underline text-base">
+                <a href={res.url} className="search-result-link font-museo text-accent font-medium no-underline text-base">
                   {res.title}
                 </a>
               </div>

@@ -42,11 +42,8 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-museo font-bold text-primary;
   }
-  nav a, header a, footer a {
-    text-decoration: none;
-  }
   a {
-    @apply text-accent underline decoration-accent decoration-2 hover:no-underline;
+    @apply text-primary-light no-underline;
   }
   input, textarea, select, button {
     font-family: inherit;
@@ -117,16 +114,19 @@
     @apply min-h-[calc(100vh-200px)];
   }
   .breadcrumbs-outer {
-    @apply w-full bg-gray-muted py-3 px-4 border-b border-gray-border;
+    @apply w-full bg-[#f9f7f8] py-1;
   }
   .breadcrumbs {
-    @apply mx-auto max-w-7xl px-4 flex flex-wrap items-center gap-2 text-sm text-gray-600;
+    @apply mx-auto flex max-w-[1432px] flex-wrap items-center gap-2 px-4 text-xs text-gray-600;
+  }
+  .breadcrumbs a {
+    @apply text-gray-400;
   }
   .breadcrumbs-divider {
-    @apply mx-1;
+    @apply mx-1 text-gray-400;
   }
   .breadcrumbs-current {
-    @apply font-museo font-semibold text-primary;
+    @apply text-gray-700;
   }
   .landing-title {
     @apply text-2xl md:text-3xl font-museo font-bold text-primary mb-6;
@@ -148,45 +148,40 @@
 /* Оформление HTML, который редакторы вставляют в админке (инфостраницы) */
 @layer components {
   .cms {
-    @apply overflow-x-auto text-base leading-7 text-gray-700;
+    @apply overflow-x-auto text-base leading-7 text-black;
     overflow-wrap: break-word;
   }
   .cms > :first-child { margin-top: 0 !important; }
-  .cms h1, .cms h2 { @apply mb-3 mt-8 text-xl leading-snug; }
-  .cms h3, .cms h4, .cms h5, .cms h6 { @apply mb-3 mt-8 text-lg leading-snug; }
+  .cms h1, .cms h2, .cms h3, .cms h4, .cms h5, .cms h6 { @apply mb-5 mt-9 text-lg leading-snug text-black; }
   .cms p { @apply my-3; }
   .cms ul { @apply my-3 list-disc pl-6; }
   .cms ol { @apply my-3 list-decimal pl-6; }
   .cms li { @apply my-1; }
-  .cms hr { @apply my-5 border-gray-border; }
-  .cms img { @apply h-auto max-w-full rounded-lg; }
+  .cms hr { @apply my-6 border-gray-300; }
+  .cms img { @apply h-auto max-w-full; }
+  .cms a:hover,
+  p a:hover,
+  td a:hover { text-decoration: underline; }
 
   .cms table {
-    @apply my-4 w-full min-w-[520px] overflow-hidden rounded-xl text-[15px] leading-6;
-    border: 1px solid #dbe5f3 !important;
-    border-collapse: separate;
-    border-spacing: 0;
+    @apply my-4 min-w-[520px] border-collapse text-[15px] leading-6;
     width: 100% !important;
     height: auto !important;
   }
   .cms th, .cms td {
-    @apply px-4 py-3 align-top;
-    border: 0 !important;
-    border-top: 1px solid #dbe5f3 !important;
-    text-align: left !important;
+    @apply px-3 py-1 align-middle;
+    border: 1px solid #ccc !important;
     height: auto !important;
   }
-  .cms table > :first-child > tr:first-child > * { border-top: 0 !important; }
   /* первая строка считается заголовком таблицы */
   .cms th,
   .cms table > tbody:first-of-type:first-child > tr:first-child:not(:last-child) > td {
-    @apply bg-[#f1f6ff] py-2 text-sm font-bold text-primary;
+    @apply bg-[#f9f7f8] py-1 font-bold;
+    text-align: center !important;
   }
   .cms th p, .cms td p { @apply m-0; }
-}
 
-/* Таблицы с контактами: одинаковые колонки на всех карточках */
-@layer components {
+  /* таблицы с контактами: одинаковые колонки */
   .cms table:has(a[href^="mailto:"]) {
     @apply min-w-[660px];
     table-layout: fixed;

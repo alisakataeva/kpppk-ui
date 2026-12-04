@@ -19,13 +19,13 @@ export function Championship() {
           <div className="champ-course is-joinery border border-gray-border rounded-xl p-5 flex flex-col">
             <div className="champ-course-name font-museo font-bold text-primary text-lg mb-1">РЭЧ 26 Столярное дело</div>
             <div className="champ-course-docs mt-auto">
-              <Link to="#" className="text-accent text-sm font-museo no-underline hover:underline">Документы</Link>
+              <Link to="#" className="text-accent text-sm font-museo no-underline">Документы</Link>
             </div>
           </div>
           <div className="champ-course is-plumbery border border-gray-border rounded-xl p-5 flex flex-col">
             <div className="champ-course-name font-museo font-bold text-primary text-lg mb-1">РЭЧ 2026 Сантехника и отопление</div>
             <div className="champ-course-docs mt-auto">
-              <Link to="#" className="text-accent text-sm font-museo no-underline hover:underline">Документы</Link>
+              <Link to="#" className="text-accent text-sm font-museo no-underline">Документы</Link>
             </div>
           </div>
         </div>
@@ -66,19 +66,19 @@ export function Championship() {
         <div className="champ-info mb-3 text-gray-700 font-museo">Документы:</div>
         <div className="space-y-3">
           <div className="champ-info">
-            <a href="https://disk.yandex.ru/i/e0QWOiYRT5iU1A" target="_blank" rel="noopener noreferrer" className="text-accent no-underline hover:underline text-sm font-museo">Положение об организации и проведении внутреннего отбора регионального этапа чемпионата по профессиональному мастерству "Профессионалы" и чемпионата высоких технологий в ПК</a>
+            <a href="https://disk.yandex.ru/i/e0QWOiYRT5iU1A" target="_blank" rel="noopener noreferrer" className="text-accent no-underline text-sm font-museo">Положение об организации и проведении внутреннего отбора регионального этапа чемпионата по профессиональному мастерству "Профессионалы" и чемпионата высоких технологий в ПК</a>
           </div>
           <div className="champ-info">
-            <a href="https://disk.yandex.ru/i/11wTztbiX0JcVg" target="_blank" rel="noopener noreferrer" className="text-accent no-underline hover:underline text-sm font-museo">Положение о Всероссийском championshipном движении по профессиональному мастерству</a>
+            <a href="https://disk.yandex.ru/i/11wTztbiX0JcVg" target="_blank" rel="noopener noreferrer" className="text-accent no-underline text-sm font-museo">Положение о Всероссийском championshipном движении по профессиональному мастерству</a>
           </div>
           <div className="champ-info">
-            <a href="https://disk.yandex.ru/i/Y8NXRbDEEKYuyw" target="_blank" rel="noopener noreferrer" className="text-accent no-underline hover:underline text-sm font-museo">Положение об этике поведения на чемпионате</a>
+            <a href="https://disk.yandex.ru/i/Y8NXRbDEEKYuyw" target="_blank" rel="noopener noreferrer" className="text-accent no-underline text-sm font-museo">Положение об этике поведения на чемпионате</a>
           </div>
           <div className="champ-info">
-            <a href="https://disk.yandex.ru/i/qQKBdlqQhVfPxA" target="_blank" rel="noopener noreferrer" className="text-accent no-underline hover:underline text-sm font-museo">Приказ МО ПК о региональном координационном центре, региональном центре развития и центрах развития компетенций Всероссийского чемпионата</a>
+            <a href="https://disk.yandex.ru/i/qQKBdlqQhVfPxA" target="_blank" rel="noopener noreferrer" className="text-accent no-underline text-sm font-museo">Приказ МО ПК о региональном координационном центре, региональном центре развития и центрах развития компетенций Всероссийского чемпионата</a>
           </div>
           <div className="champ-info">
-            <a href="https://disk.yandex.ru/i/sH3C-yv2fdgcIA" target="_blank" rel="noopener noreferrer" className="text-accent no-underline hover:underline text-sm font-museo">Приказ МО ПК о проведении регионального этапа чемпионата по профессиональному мастерству "Профессионалы" в 2026 г.</a>
+            <a href="https://disk.yandex.ru/i/sH3C-yv2fdgcIA" target="_blank" rel="noopener noreferrer" className="text-accent no-underline text-sm font-museo">Приказ МО ПК о проведении регионального этапа чемпионата по профессиональному мастерству "Профессионалы" в 2026 г.</a>
           </div>
         </div>
       </div>
