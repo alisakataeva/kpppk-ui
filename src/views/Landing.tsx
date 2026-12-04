@@ -1,26 +1,27 @@
 import { Link } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Baby, Bug, GraduationCap, Hammer, Utensils, Wrench } from 'lucide-react';
+import { ArrowRight, Baby, Bug, Hammer, Utensils, Wrench, type LucideIcon } from 'lucide-react';
 import { Loader } from '@/components/ui/Loader';
-import { useNewsLanding, useProgramLanding, useSlider } from '@/hooks/useApi';
+import { useNewsLanding, useSlider } from '@/hooks/useApi';
 import { HeroSlider, SLIDE_ASPECT } from '@/components/slider/HeroSlider';
 import { mediaUrl, feedbackApi } from '@/services/api';
 import { img } from '@/lib/assets';
 
-// Значок подбирается по словам в названии специальности
-const ICONS = [
-  [/отделоч|строит/i, Hammer],
-  [/сетев|систем/i, Bug],
-  [/электро/i, Wrench],
-  [/дошкол/i, Baby],
-  [/повар|кондитер/i, Utensils],
-] as const;
+// Специальности пока заданы вручную: страниц отдельных специальностей ещё нет.
+// Когда появятся, достаточно указать адрес в поле `to`, и блок станет ссылкой.
+const SPECIALTIES: { name: string; icon: LucideIcon; to?: string }[] = [
+  { name: 'Мастер отделочных строительных и декоративных работ', icon: Hammer },
+  { name: 'Сетевое и системное администрирование', icon: Bug },
+  { name: 'Электромонтажник по силовым сетям и электрооборудования', icon: Wrench },
+  { name: 'Дошкольное образование', icon: Baby },
+  { name: 'Поварское и кондитерское дело', icon: Utensils },
+];
 
-const CIRCLE = 'mx-auto mb-4 flex h-[100px] w-[100px] items-center justify-center rounded-full';
+const CIRCLE = 'mx-auto mb-3.5 flex h-24 w-24 items-center justify-center rounded-full md:mb-[18px] md:h-[120px] md:w-[120px]';
+const ITEM = 'block px-2 text-sm leading-[19px] text-gray-900 no-underline md:px-6 md:text-[15px] md:leading-5';
 
 export function Landing() {
   const { data: news, isPending: newsPending } = useNewsLanding();
-  const { data: programs, isPending: programsPending } = useProgramLanding();
   const { data: slides, isPending: sliderPending } = useSlider();
 
   return (
@@ -59,31 +60,37 @@ export function Landing() {
       </section>
 
       {/* Специальности */}
-      <section className="mx-auto max-w-[1428px] px-4 pb-20 pt-9 text-center">
-        <h2 className="mb-12 text-lg font-medium text-gray-700">Мы обучаем по специальностям:</h2>
-        {programsPending ? (
-          <Loader size={32} />
-        ) : (
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
-            {(programs ?? []).slice(0, 5).map((p) => {
-              const Icon = ICONS.find(([re]) => re.test(p.name))?.[1] ?? GraduationCap;
-              return (
-                <Link key={p.id} to={`/programs/${p.id}`} className="block text-sm text-gray-800 no-underline hover:text-accent">
-                  <span className={`${CIRCLE} bg-[#f9f7f8] text-accent`}>
-                    <Icon className="h-8 w-8" />
-                  </span>
-                  {p.name}
-                </Link>
-              );
-            })}
-            <Link to="/page/applicants/professions" className="block text-sm text-gray-800 no-underline hover:text-accent">
-              <span className={`${CIRCLE} bg-accent text-white`}>
-                <ArrowRight className="h-8 w-8" />
-              </span>
-              Все программы
-            </Link>
-          </div>
-        )}
+      <section className="mx-auto max-w-[1680px] px-4 pb-16 pt-8 text-center md:pb-28 md:pt-11">
+        <h2 className="mb-7 text-lg font-normal text-[#3c3c3c] md:mb-[68px] md:text-[22px]">
+          Мы обучаем по специальностям:
+        </h2>
+        <div className="grid grid-cols-2 gap-y-7 md:grid-cols-3 md:gap-y-10 lg:grid-cols-6 lg:gap-y-0">
+          {SPECIALTIES.map(({ name, icon: Icon, to }) => {
+            const content = (
+              <>
+                <span className={`${CIRCLE} bg-[#f9f7f8] text-accent`}>
+                  <Icon className="h-[38px] w-[38px] md:h-12 md:w-12" />
+                </span>
+                {name}
+              </>
+            );
+            return to ? (
+              <Link key={name} to={to} className={`${ITEM} hover:text-accent`}>
+                {content}
+              </Link>
+            ) : (
+              <div key={name} className={ITEM}>
+                {content}
+              </div>
+            );
+          })}
+          <Link to="/page/applicants/professions" className={`${ITEM} hover:text-accent`}>
+            <span className={`${CIRCLE} bg-accent text-white`}>
+              <ArrowRight className="h-[38px] w-[38px] md:h-12 md:w-12" />
+            </span>
+            Все программы
+          </Link>
+        </div>
       </section>
 
       {/* Обратная связь */}
