@@ -19,25 +19,45 @@ export function TopNavMobile() {
     close();
   }, [location.key, close]);
 
+  // Пока меню открыто, страница под ним не прокручивается; закрытие по Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen, close]);
+
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-sm"
+        className="fixed inset-0 touch-none bg-black/40 backdrop-blur-sm"
         onClick={close}
         aria-hidden="true"
       />
       {/* Drawer */}
-      <div className="relative flex-1 w-full max-w-xs bg-white shadow-2xl border-l border-gray-border flex flex-col">
+      <div className="relative flex min-h-0 w-full max-w-xs flex-1 flex-col border-l border-gray-border bg-white shadow-2xl">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-border">
           <h2 className="font-museo font-bold text-lg text-primary">Меню</h2>
           <button type="button" onClick={close} className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-primary">
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4">
           <Link to="/search" onClick={close} className="block px-4 py-3 text-sm text-primary">
             Поиск по сайту
           </Link>
@@ -83,7 +103,7 @@ export function TopNavMobile() {
                 key={link.key}
                 to={link.href!}
                 onClick={close}
-                className="block px-4 py-3 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline border-b border-gray-border/50 last:border-0"
+                className="block px-4 py-3 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline"
               >
                 {link.title}
               </Link>
