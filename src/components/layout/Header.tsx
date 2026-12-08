@@ -3,11 +3,13 @@ import { useState, type FormEvent } from 'react';
 import { Search, Mail, Phone, MapPin, Menu as MenuIcon } from 'lucide-react';
 import { useMobileNav } from './MobileNavContext';
 import { img } from '@/lib/assets';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 export function Header() {
   const navigate = useNavigate();
   const [searchText, setSearchText] = useState('');
   const { toggle } = useMobileNav();
+  const site = useSiteSettings();
 
   const goToSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -20,8 +22,8 @@ export function Header() {
         <Link to="/" className="flex min-w-0 flex-1 items-center gap-4 md:flex-none">
           <img src={img('logo.svg')} alt="Логотип КПППК" className="h-[52px] w-[52px] shrink-0" />
           <span className="min-w-0 text-base font-bold uppercase leading-5 text-primary">
-            <span className="block">Коми-Пермяцкий профессионально-педагогический колледж</span>
-            <span className="block">Ордена знак Почёта</span>
+            <span className="block">{site.headerName}</span>
+            <span className="block">{site.headerSubtitle}</span>
           </span>
         </Link>
 
@@ -41,14 +43,14 @@ export function Header() {
         <div className="hidden flex-col items-end gap-1 text-[13px] text-primary md:flex">
           <span className="flex items-center gap-2">
             <MapPin className="h-3 w-3 text-accent" />
-            619000 Пермский край, г. Кудымкар, ул. Плеханова, 24
+            {site.address}
           </span>
           <span className="flex gap-3">
-            <a href="tel:+73426041108" className="flex items-center gap-1 text-primary">
-              <Phone className="h-3 w-3 text-accent" /> +7 342 604 11 08
+            <a href={site.phoneHref} className="flex items-center gap-1 text-primary">
+              <Phone className="h-3 w-3 text-accent" /> {site.phone}
             </a>
-            <a href="mailto:kudkpppk@kudkpppk.permkrai.ru" className="flex items-center gap-1 text-primary">
-              <Mail className="h-3 w-3 text-accent" /> kudkpppk@kudkpppk.permkrai.ru
+            <a href={site.emailHref} className="flex items-center gap-1 text-primary">
+              <Mail className="h-3 w-3 text-accent" /> {site.email}
             </a>
           </span>
         </div>

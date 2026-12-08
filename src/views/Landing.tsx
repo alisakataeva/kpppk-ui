@@ -6,6 +6,7 @@ import { useNewsLanding, useSlider } from '@/hooks/useApi';
 import { HeroSlider, SLIDE_ASPECT } from '@/components/slider/HeroSlider';
 import { mediaUrl, feedbackApi } from '@/services/api';
 import { img } from '@/lib/assets';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 // Специальности пока заданы вручную: страниц отдельных специальностей ещё нет.
 // Когда появятся, достаточно указать адрес в поле `to`, и блок станет ссылкой.
@@ -23,6 +24,7 @@ const ITEM = 'block px-2 text-sm leading-[19px] text-gray-900 no-underline md:px
 export function Landing() {
   const { data: news, isPending: newsPending } = useNewsLanding();
   const { data: slides, isPending: sliderPending } = useSlider();
+  const site = useSiteSettings();
 
   return (
     <main>
@@ -102,7 +104,7 @@ export function Landing() {
             <iframe
               title="Колледж на карте"
               loading="lazy"
-              src={`https://yandex.ru/map-widget/v1/?mode=search&z=17&text=${encodeURIComponent('Кудымкар, улица Плеханова, 24')}`}
+              src={`https://yandex.ru/map-widget/v1/?mode=search&z=17&text=${encodeURIComponent(site.address)}`}
               className="h-full min-h-[208px] w-full shadow-lg"
             />
           </div>

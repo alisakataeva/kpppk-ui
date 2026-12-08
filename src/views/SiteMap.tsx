@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { MAIN_MENU } from '@/data/mainMenu';
-
-const SITE_TITLE = 'Коми-Пермяцкий профессионально-педагогический колледж';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 export function SiteMap() {
+  const { headerName: SITE_TITLE } = useSiteSettings();
+
   return (
     <div className="sitemap-page">
       <div className="breadcrumbs-outer">

@@ -133,3 +133,7 @@ export interface SearchResponse extends BaseApiResponse {
 }
 
 export interface FeedbackResponse extends BaseApiResponse {}
+
+export interface SettingListResponse extends BaseApiResponse {
+  setting_list: SiteSetting[] | null;
+}

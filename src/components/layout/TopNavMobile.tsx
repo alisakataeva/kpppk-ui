@@ -2,10 +2,12 @@ import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useMobileNav } from './MobileNavContext';
 import { MAIN_MENU } from '@/data/mainMenu';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
 
 export function TopNavMobile() {
   const { isOpen, close } = useMobileNav();
+  const site = useSiteSettings();
   const location = useLocation();
   const [openedTab, setOpenedTab] = useState<string>('');
 
@@ -112,8 +114,8 @@ export function TopNavMobile() {
         </div>
         <div className="p-4 border-t border-gray-border">
           <div className="text-xs font-museo text-gray-500 uppercase tracking-wider mb-2">Контакты</div>
-          <p className="text-sm font-museo text-primary">+7 342 604 11 08</p>
-          <p className="text-sm font-museo text-primary">kudkpppk@kudkpppk.permkrai.ru</p>
+          <p className="text-sm font-museo text-primary">{site.phone}</p>
+          <p className="text-sm font-museo text-primary">{site.email}</p>
         </div>
       </div>
     </div>

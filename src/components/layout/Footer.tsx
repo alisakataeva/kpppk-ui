@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 const SECTIONS = [
   ['Сведения об образовательной организации', '/page/commoninfo/index'],
@@ -53,11 +54,13 @@ const SOCIAL = [
 ];
 
 export function Footer() {
+  const site = useSiteSettings();
+
   return (
     <footer className="bg-primary text-[13px] leading-[22px] text-white">
       <div className="wide py-8">
         <div className="border-b border-white/40 pb-3 text-sm font-bold uppercase">
-          Коми-Пермяцкий профессионально-педагогический колледж
+          {site.footerName}
         </div>
         <div className="grid gap-6 border-b border-white/40 px-3 py-4 md:grid-cols-[1fr_1.5fr_1fr_auto]">
           <div>

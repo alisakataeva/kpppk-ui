@@ -9,6 +9,7 @@ import type {
   PageDetailResponse,
   SearchResponse,
   FeedbackResponse,
+  SettingListResponse,
 } from '@/types';
 
 /*------------------------------------------------------------------
@@ -99,6 +100,13 @@ export const feedbackApi = {
 ------------------------------------------------------------------*/
 export const sliderApi = {
   list: () => request<SliderListResponse>('/slider'),
+};
+
+/*------------------------------------------------------------------
+  Настройки сайта: название, адрес, телефон, почта (POST /api/settings)
+------------------------------------------------------------------*/
+export const settingsApi = {
+  list: () => request<SettingListResponse>('/settings'),
 };
 
 /*------------------------------------------------------------------
