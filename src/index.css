@@ -153,8 +153,9 @@
   .cms-page strong { @apply text-primary; }
   .cms-page img { @apply max-w-full h-auto; }
   .cms-page a { @apply no-underline; }
-  .cms-page ul { @apply list-disc list-inside space-y-2 mb-6; }
-  .cms-page ol { @apply list-decimal list-inside space-y-2 mb-6; }
+  /* list-outside: маркер стоит слева от блока, а не отдельной строкой над ним */
+  .cms-page ul { @apply list-disc list-outside pl-5 space-y-2 mb-6; }
+  .cms-page ol { @apply list-decimal list-outside pl-5 space-y-2 mb-6; }
   .cms-page ul.link-list { @apply list-none pl-0 mb-8; }
   .cms-page ul.link-list.is-small { @apply space-y-3 text-sm; }
 
@@ -164,14 +165,13 @@
   .cms-page td { @apply border border-gray-border px-3 py-2; }
 
   /* Профессионалитет */
-  .cms-page .prof-logo img { @apply h-24 w-auto block mx-auto mb-6; }
-  .cms-page .prof-thesis { @apply flex items-start gap-2 text-lg text-primary mb-6; }
+  .cms-page .prof-logo img { @apply w-[22rem] max-w-full h-auto block mx-auto mb-6; }
+  .cms-page .prof-thesis { @apply text-lg text-primary mb-6; }
   .cms-page .prof-thesis-accent { @apply font-bold; }
-  .cms-page .prof-thesis-icon { @apply w-5 h-5 mt-1 shrink-0 text-accent; }
 
   /* Чемпионат */
   .cms-page .champ-logo { @apply text-center mb-6; }
-  .cms-page .champ-logo img { @apply h-16 w-auto block mx-auto; }
+  .cms-page .champ-logo img { @apply w-72 max-w-full h-auto block mx-auto; }
   .cms-page .champ-thesis { @apply mb-8 text-lg font-semibold text-primary text-center; }
   .cms-page .champ-courses { @apply mb-10 grid grid-cols-1 md:grid-cols-2 gap-4; }
   .cms-page .champ-course { @apply border border-gray-border rounded-xl p-5 flex flex-col; }
@@ -182,7 +182,7 @@
   .cms-page .champ-accent-title { @apply font-bold text-primary; }
   .cms-page .champ-accent-text { @apply text-sm text-gray-600; }
   .cms-page .champ-join { @apply mb-10 text-center; }
-  .cms-page .champ-join img { @apply h-20 w-auto inline-block; }
+  .cms-page .champ-join img { @apply w-[32rem] max-w-full h-auto inline-block; }
 }
 
 @layer utilities {
