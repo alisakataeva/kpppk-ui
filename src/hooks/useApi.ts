@@ -74,6 +74,15 @@ export function usePageGroup(group: string | undefined) {
   });
 }
 
+/** Одна страница по коду (HTML правится в Django-админке: Страницы). */
+export function usePage(code: string) {
+  return useQuery({
+    queryKey: ['page', 'detail', code],
+    queryFn: () => pageApi.detail(code),
+    select: (data) => data.page_detail,
+  });
+}
+
 export function useSearchPages(query: string) {
   return useQuery({
     queryKey: ['search', 'pages', query],

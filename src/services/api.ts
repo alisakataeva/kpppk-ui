@@ -6,6 +6,7 @@ import type {
   ProgramListResponse,
   ProgramDetailResponse,
   PageGroupResponse,
+  PageDetailResponse,
   SearchResponse,
   FeedbackResponse,
 } from '@/types';
@@ -75,6 +76,7 @@ export const programApi = {
 ------------------------------------------------------------------*/
 export const pageApi = {
   group: (group: string) => request<PageGroupResponse>('/page-group/list', { group }),
+  detail: (code: string) => request<PageDetailResponse>('/page/detail', { code }),
 };
 
 /*------------------------------------------------------------------

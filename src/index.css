@@ -137,6 +137,52 @@
   .skeleton {
     @apply bg-gray-200 rounded animate-pulse;
   }
+
+  /*------------------------------------------------------------------
+    Страницы с HTML из Django-админки (Профессионалитет, Чемпионат и т.п.).
+    Стилизуем сами теги и несколько классов, а не Tailwind-утилиты в разметке:
+    Tailwind вырезает классы, которых нет в исходниках, а админ их не увидит.
+  ------------------------------------------------------------------*/
+  .cms-page {
+    @apply font-museo text-gray-700 leading-relaxed;
+  }
+  .cms-page p { @apply mb-4; }
+  .cms-page h2 { @apply text-xl mt-8 mb-4; }
+  .cms-page h3 { @apply text-lg mt-6 mb-3; }
+  .cms-page hr { @apply my-6 border-gray-border; }
+  .cms-page strong { @apply text-primary; }
+  .cms-page img { @apply max-w-full h-auto; }
+  .cms-page a { @apply no-underline; }
+  .cms-page ul { @apply list-disc list-inside space-y-2 mb-6; }
+  .cms-page ol { @apply list-decimal list-inside space-y-2 mb-6; }
+  .cms-page ul.link-list { @apply list-none pl-0 mb-8; }
+  .cms-page ul.link-list.is-small { @apply space-y-3 text-sm; }
+
+  .cms-page .table-wrap { @apply overflow-x-auto mb-8; }
+  .cms-page table { @apply w-full text-left border-collapse border border-gray-border text-sm; }
+  .cms-page th { @apply bg-gray-muted border border-gray-border px-3 py-2 text-xs font-bold text-primary; }
+  .cms-page td { @apply border border-gray-border px-3 py-2; }
+
+  /* Профессионалитет */
+  .cms-page .prof-logo img { @apply h-24 w-auto block mx-auto mb-6; }
+  .cms-page .prof-thesis { @apply flex items-start gap-2 text-lg text-primary mb-6; }
+  .cms-page .prof-thesis-accent { @apply font-bold; }
+  .cms-page .prof-thesis-icon { @apply w-5 h-5 mt-1 shrink-0 text-accent; }
+
+  /* Чемпионат */
+  .cms-page .champ-logo { @apply text-center mb-6; }
+  .cms-page .champ-logo img { @apply h-16 w-auto block mx-auto; }
+  .cms-page .champ-thesis { @apply mb-8 text-lg font-semibold text-primary text-center; }
+  .cms-page .champ-courses { @apply mb-10 grid grid-cols-1 md:grid-cols-2 gap-4; }
+  .cms-page .champ-course { @apply border border-gray-border rounded-xl p-5 flex flex-col; }
+  .cms-page .champ-course-name { @apply font-bold text-primary text-lg mb-1; }
+  .cms-page .champ-course-docs { @apply mt-auto text-sm; }
+  .cms-page .champ-header { @apply mb-4 font-bold text-xl text-primary; }
+  .cms-page ul.champ-accent-list { @apply space-y-4 mb-10; }
+  .cms-page .champ-accent-title { @apply font-bold text-primary; }
+  .cms-page .champ-accent-text { @apply text-sm text-gray-600; }
+  .cms-page .champ-join { @apply mb-10 text-center; }
+  .cms-page .champ-join img { @apply h-20 w-auto inline-block; }
 }
 
 @layer utilities {

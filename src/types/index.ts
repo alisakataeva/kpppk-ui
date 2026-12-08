@@ -124,6 +124,10 @@ export interface PageGroupResponse extends BaseApiResponse {
   page_list: Page[];
 }
 
+export interface PageDetailResponse extends BaseApiResponse {
+  page_detail: Page | null;
+}
+
 export interface SearchResponse extends BaseApiResponse {
   page_list: Page[];
 }
