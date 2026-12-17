@@ -236,3 +236,30 @@
     width: auto !important;
   }
 }
+
+/* Классы из HTML инфостраниц (админка). Намеренно вне @layer:
+   иначе Tailwind вырежет их, так как в исходниках фронта таких классов нет. */
+.cms .box {
+  @apply my-5 rounded-lg p-5;
+  border: 1px solid #eee;
+}
+.cms a.is-file {
+  @apply my-2 flex items-start gap-2 rounded-lg px-4 py-2 text-[15px] font-medium leading-6 transition-colors;
+  background: #e7f2ff;
+}
+.cms a.is-file:hover {
+  @apply no-underline;
+  background: #d8eaff;
+}
+.cms a.is-file:focus-visible {
+  outline: 2px solid #4299FE;
+  outline-offset: 2px;
+}
+.cms a.is-file::before {
+  content: url("data:image/svg+xml,%3Csvg width='10' height='13' viewBox='0 0 10 13' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.25 0H1.25C.56 0 0 .59 0 1.3v10.4C0 12.42.56 13 1.25 13h7.5c.69 0 1.25-.58 1.25-1.3V3.9L6.25 0ZM9.06 4.55H5.63V.98l3.43 3.57Z' fill='%23356ABA'/%3E%3C/svg%3E");
+  @apply shrink-0;
+}
+@media (max-width: 640px) {
+  .cms .box { @apply p-2; }
+  .cms a.is-file { @apply px-3; }
+}
