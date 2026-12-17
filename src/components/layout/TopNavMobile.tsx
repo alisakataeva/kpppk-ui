@@ -1,7 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useMobileNav } from './MobileNavContext';
-import { MAIN_MENU } from '@/data/mainMenu';
+import { useMainMenu } from '@/hooks/useMainMenu';
+import { MenuAnchor } from './MenuAnchor';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
 
@@ -9,15 +10,16 @@ export function TopNavMobile() {
   const { isOpen, close } = useMobileNav();
   const site = useSiteSettings();
   const location = useLocation();
-  const [openedTab, setOpenedTab] = useState<string>('');
+  const [openedTab, setOpenedTab] = useState<number | null>(null);
+  const menu = useMainMenu();
 
-  const toggleDropdown = (key: string) => {
-    setOpenedTab((prev) => (prev === key ? '' : key));
+  const toggleDropdown = (id: number) => {
+    setOpenedTab((prev) => (prev === id ? null : id));
   };
 
   // Reset state on route change
   useEffect(() => {
-    setOpenedTab('');
+    setOpenedTab(null);
     close();
   }, [location.key, close]);
 
@@ -63,35 +65,35 @@ export function TopNavMobile() {
           <Link to="/search" onClick={close} className="block px-4 py-3 text-sm text-primary">
             Поиск по сайту
           </Link>
-          {MAIN_MENU.map((link) => {
-            const isDropdown = !link.href || link.sublinks.flat().length > 0;
+          {menu.map((link) => {
+            const isDropdown = link.columns.length > 0;
             if (isDropdown) {
               return (
-                <div key={link.key} className="border border-gray-border rounded-lg overflow-hidden">
+                <div key={link.id} className="border border-gray-border rounded-lg overflow-hidden">
                   <button
                     type="button"
                     className="flex w-full items-center justify-between px-4 py-3 text-sm font-museo text-primary bg-gray-muted hover:bg-gray-200 transition-colors"
-                    onClick={() => toggleDropdown(link.key)}
-                    aria-expanded={openedTab === link.key}
+                    onClick={() => toggleDropdown(link.id)}
+                    aria-expanded={openedTab === link.id}
                   >
                     {link.title}
                     <span className="text-xs shrink-0">
-                      {openedTab === link.key ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                      {openedTab === link.id ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                     </span>
                   </button>
-                  {openedTab === link.key && (
+                  {openedTab === link.id && (
                     <div className="border-t border-gray-border bg-white">
-                      {link.sublinks.map((col, jx) => (
+                      {link.columns.map((col, jx) => (
                         <div key={jx} className="border-l border-gray-border pl-2 space-y-1">
                           {col.map((sublink) => (
-                            <Link
-                              key={sublink.url}
+                            <MenuAnchor
+                              key={sublink.id}
                               to={sublink.url}
                               onClick={close}
                               className="block px-4 py-2 text-sm font-museo text-primary hover:bg-accent hover:text-white transition-colors no-underline"
                             >
                               {sublink.title}
-                            </Link>
+                            </MenuAnchor>
                           ))}
                         </div>
                       ))}
@@ -101,14 +103,14 @@ export function TopNavMobile() {
               );
             }
             return (
-              <Link
-                key={link.key}
-                to={link.href!}
+              <MenuAnchor
+                key={link.id}
+                to={link.url}
                 onClick={close}
                 className="block px-4 py-3 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline"
               >
                 {link.title}
-              </Link>
+              </MenuAnchor>
             );
           })}
         </div>

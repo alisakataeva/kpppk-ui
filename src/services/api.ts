@@ -10,6 +10,7 @@ import type {
   SearchResponse,
   FeedbackResponse,
   SettingListResponse,
+  MenuResponse,
 } from '@/types';
 
 /*------------------------------------------------------------------
@@ -107,6 +108,13 @@ export const sliderApi = {
 ------------------------------------------------------------------*/
 export const settingsApi = {
   list: () => request<SettingListResponse>('/settings'),
+};
+
+/*------------------------------------------------------------------
+  Главное меню (POST /api/menu)
+------------------------------------------------------------------*/
+export const menuApi = {
+  list: () => request<MenuResponse>('/menu'),
 };
 
 /*------------------------------------------------------------------

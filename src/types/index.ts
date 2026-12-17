@@ -137,3 +137,21 @@ export interface FeedbackResponse extends BaseApiResponse {}
 export interface SettingListResponse extends BaseApiResponse {
   setting_list: SiteSetting[] | null;
 }
+
+export interface MenuSubLink {
+  id: number;
+  title: string;
+  url: string;
+}
+
+export interface MenuSection {
+  id: number;
+  title: string;
+  url: string;
+  sitemap_column: number;
+  columns: MenuSubLink[][];
+}
+
+export interface MenuResponse extends BaseApiResponse {
+  menu_list: MenuSection[];
+}

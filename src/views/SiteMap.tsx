@@ -1,9 +1,36 @@
 import { Link } from 'react-router-dom';
-import { MAIN_MENU } from '@/data/mainMenu';
+import { useMainMenu } from '@/hooks/useMainMenu';
+import { MenuAnchor } from '@/components/layout/MenuAnchor';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
+import type { MenuSection } from '@/types';
+
+const LINK =
+  'sitemap-link block px-3 py-2 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline';
+
+function renderSection(section: MenuSection) {
+  return (
+    <div key={section.id} className="sitemap-block mb-8">
+      <div className="sitemap-header font-museo font-bold text-primary text-lg mb-3">
+        {section.title}
+      </div>
+      <div className="space-y-1">
+        {section.columns.flat().map((link) => (
+          <div key={link.id} className="sitemap-link-wrapper">
+            <MenuAnchor to={link.url} className={LINK}>
+              {link.title}
+            </MenuAnchor>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function SiteMap() {
   const { headerName: SITE_TITLE } = useSiteSettings();
+
+  const menu = useMainMenu();
+  const sections = menu.filter((m) => m.columns.length > 0);
 
   return (
     <div className="sitemap-page">
@@ -31,68 +58,27 @@ export function SiteMap() {
             </div>
           </div>
 
-          {/* Middle columns: grouped sections from MAIN_MENU */}
+          {/* Middle and right columns: sections of the main menu */}
           <div className="sitemap-column">
-            {MAIN_MENU.filter((m) => m.key === 'common_info').map((section) => (
-              <div key={section.key} className="sitemap-block mb-8">
-                <div className="sitemap-header font-museo font-bold text-primary text-lg mb-3">
-                  {section.title}
-                </div>
-                <div className="space-y-1">
-                  {section.sublinks.flat().map((link) => (
-                    <div key={link.url} className="sitemap-link-wrapper">
-                      <Link
-                        to={link.url}
-                        className="sitemap-link block px-3 py-2 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline"
-                      >
-                        {link.title}
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+            {sections.filter((m) => m.sitemap_column === 2).map(renderSection)}
           </div>
 
           <div className="sitemap-column">
-            {['college', 'applicants', 'students'].map((key) => {
-              const section = MAIN_MENU.find((m) => m.key === key);
-              if (!section) return null;
-              return (
-                <div key={key} className="sitemap-block mb-8">
-                  <div className="sitemap-header font-museo font-bold text-primary text-lg mb-3">
-                    {section.title}
-                  </div>
-                  <div className="space-y-1">
-                    {section.sublinks.flat().map((link) => (
-                      <div key={link.url} className="sitemap-link-wrapper">
-                        <Link
-                          to={link.url}
-                          className="sitemap-link block px-3 py-2 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline"
-                        >
-                          {link.title}
-                        </Link>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
+            {sections.filter((m) => m.sitemap_column !== 2).map(renderSection)}
             <div className="sitemap-block mb-8">
               <div className="sitemap-header font-museo font-bold text-primary text-lg mb-3">
                 Прочие разделы
               </div>
               <div className="space-y-1">
-                <Link to="/prof" className="sitemap-link block px-3 py-2 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline">
-                  Профессионалитет
-                </Link>
-                <Link to="/champ" className="sitemap-link block px-3 py-2 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline">
-                  Чемпионат
-                </Link>
-                <Link to="/schedule" className="sitemap-link block px-3 py-2 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline">
+                {menu.filter((m) => m.columns.length === 0).map((m) => (
+                  <MenuAnchor key={m.id} to={m.url} className={LINK}>
+                    {m.title}
+                  </MenuAnchor>
+                ))}
+                <Link to="/schedule" className={LINK}>
                   Расписание занятий
                 </Link>
-                <Link to="/search" className="sitemap-link block px-3 py-2 text-sm font-museo text-primary rounded-lg hover:bg-accent hover:text-white transition-colors no-underline">
+                <Link to="/search" className={LINK}>
                   Поиск
                 </Link>
               </div>
