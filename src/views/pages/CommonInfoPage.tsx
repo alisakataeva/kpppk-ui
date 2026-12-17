@@ -50,7 +50,6 @@ export function CommonInfoPage() {
               <SideMenuDesktop navlinks={menu as unknown as SideMenuItem[]} />
             </aside>
             <article className="min-w-0">
-              <h1 className="mb-6 text-2xl text-black md:text-3xl">{currentPage.title}</h1>
               <div className="page cms !mb-0" dangerouslySetInnerHTML={{ __html: currentPage.content }} />
             </article>
           </div>
