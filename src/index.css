@@ -263,3 +263,6 @@
   .cms .box { @apply p-2; }
   .cms a.is-file { @apply px-3; }
 }
+.cms h1.is-header {
+  font-size: 2rem;
+}
