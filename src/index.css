@@ -239,6 +239,17 @@
 
 /* Классы из HTML инфостраниц (админка). Намеренно вне @layer:
    иначе Tailwind вырежет их, так как в исходниках фронта таких классов нет. */
+.cms .professionalitet-label,
+.cms .licence-label {
+  color: #fff;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+.cms .professionalitet-label { background: #0000cd; }
+.cms .licence-label { background: #cd0074; }
 .cms .box {
   @apply my-5 rounded-lg p-5;
   border: 1px solid #eee;
